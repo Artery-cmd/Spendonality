@@ -1,0 +1,171 @@
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+header h1 {
+  font-size: 2.25rem;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #a78bfa, #6366f1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  width: fit-content;
+}
+
+.tagline { color: #8b90a0; margin-top: 0.25rem; }
+
+.card {
+  background: #181b24;
+  border: 1px solid #262a36;
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+}
+
+.card h2 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8b90a0;
+  margin-bottom: 1rem;
+}
+
+/* weekday bars */
+.weekdays { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
+
+.weekdays li {
+  display: grid;
+  grid-template-columns: 6rem 1fr 5.5rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.day { color: #b4b9c7; }
+
+.bar { height: 10px; background: #232734; border-radius: 99px; overflow: hidden; }
+
+.fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #a78bfa);
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+.amount { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* consistency and burst days stay side by side */
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+
+.big { font-size: 3rem; font-weight: 700; line-height: 1; }
+.big span { font-size: 1rem; font-weight: 400; color: #8b90a0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.chip {
+  background: #2a2140;
+  color: #c4b5fd;
+  border-radius: 99px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.empty { color: #8b90a0; }
+
+/* monthly totals */
+.months { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+
+.months li {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #262a36;
+}
+
+.months li:last-child { border-bottom: none; padding-bottom: 0; }
+
+
+/* Merchant Styling */
+.merchants {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;              /* more space between rows (was 0.5rem) */
+}
+
+.merchants li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;       
+  padding: 0.85rem 1rem;     /* more room inside each row */
+  border-radius: 10px;
+  line-height: 1.2;
+}
+
+.merchants li:nth-child(1) {
+  color: #d5c79e;
+  font-size: 2rem;
+  background: linear-gradient(90deg, rgba(182, 151, 67, 0.28), transparent);
+}
+
+.merchants li:nth-child(2) {
+  color: #8ea8de;
+  font-size: 1.6rem;
+  background: linear-gradient(90deg, rgba(50, 84, 175, 0.28), transparent);
+}
+
+.merchants li:nth-child(3) {
+  color: #d1a185;
+  font-size: 1.3rem;
+  background: linear-gradient(90deg, rgba(180, 100, 50, 0.28), transparent);
+}
+
+@media (max-width: 520px) {
+  .stats { grid-template-columns: 1fr; }
+  .weekdays li { grid-template-columns: 5rem 1fr 5rem; }
+}
+
+/* Score Ring */
+.ring-track,
+.ring-fill {
+  fill: none;
+  stroke-width: 9;
+}
+
+.ring-track { stroke: #232734; }
+
+.ring-fill {
+  stroke: #8b5cf6;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  transition: stroke-dashoffset 0.6s ease;
+}
+
+.ring-wrap {
+  position: relative;
+  margin: 0 auto;
+}
+
+.ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-score {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ring-max {
+  font-size: 0.75rem;
+  color: #8b90a0;
+}
