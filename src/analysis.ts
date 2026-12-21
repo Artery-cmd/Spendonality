@@ -1,5 +1,7 @@
 import type { Transaction } from "./types";
 
+const consistencyHarshness: number = 35;
+
 export function spendByWeekday(transactions: Transaction[]): number[] {
     const totals = [0, 0, 0, 0, 0, 0, 0]; // Sunday to Saturday
     for (const t of transactions) {
@@ -33,7 +35,7 @@ export function consistencyScore(transactions: Transaction[]): number {
     const variance = values.reduce((sum, v) => sum + (v - mean) ** 2, 0) / values.length;
     const rsd = Math.sqrt(variance) / mean;
 
-    return Math.max(0, Math.round(100 - rsd * 50));
+    return Math.max(0, Math.round(100 - rsd * consistencyHarshness));
 }
 
 export function dailyTotals(transactions: Transaction[]): number[] {

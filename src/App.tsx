@@ -2,6 +2,9 @@ import { sampleData } from './sampledata.ts';
 import { spendByWeekday, findBurstDays, consistencyScore, monthlyTotals, biggestSpender } from './analysis.ts';
 import './App.css';
 import ScoreRing from './ScoreRing';
+import CsvImport from './components/CsvImport.tsx';
+import { useState } from "react";
+import type { Transaction } from "./types";
 
 const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -15,13 +18,17 @@ function formatMonth(month: string): string {
 }
 
 export default function App() {
-  const byDay = spendByWeekday(sampleData);
+  const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const data = transactions.length ? transactions : sampleData;
+
+  const byDay = spendByWeekday(data);
   const maxDay = Math.max(...byDay);
 
-  const burstDays = findBurstDays(sampleData);
-  const score = consistencyScore(sampleData);
-  const totals = monthlyTotals(sampleData);
-  const biggestSpenders = biggestSpender(sampleData);
+  const burstDays = findBurstDays(data);
+  const score = consistencyScore(data);
+  const totals = monthlyTotals(data);
+  const biggestSpenders = biggestSpender(data);
+
   
   return(
      <div className="app">
@@ -87,6 +94,12 @@ export default function App() {
           </li>
         ))}
       </ul>
+    </section>
+
+    <section className="import">
+      <h2>Import Csv</h2>
+      <CsvImport onImport={setTransactions} />
+      <pre>{JSON.stringify(transactions.slice(0, 3), null, 2)}</pre>
     </section>
   </div>
   );
