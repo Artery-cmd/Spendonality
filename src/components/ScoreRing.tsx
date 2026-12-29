@@ -1,3 +1,4 @@
+import './ScoreRing.css';
 type ScoreRingProps = {
   score: number; // 0-100
   size?: number;
