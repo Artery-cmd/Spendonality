@@ -1,0 +1,22 @@
+input[type="file"] {
+    color: #a1a1aa;
+    font-size: 13px;
+}
+
+input[type="file"]::file-selector-button {
+    padding: 6px 10px;
+    font-size: 12px;
+    margin-right: 10px;
+
+    color: #e5e7eb;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 7px;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
