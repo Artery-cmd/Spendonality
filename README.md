@@ -5,7 +5,7 @@ Import your transaction history and it picks out behavioural patterns, giving yo
 [![Live demo](https://img.shields.io/badge/demo-live-brightgreen)](https://artery-cmd.github.io/Spendonality/)
 ## Features
 
-- CSV import of transaction history x
+- CSV import of transaction history ✓
 - Day-of-week spending patterns x
 - Category drift over time x
 - Impulsiveness / burst detection ✓
