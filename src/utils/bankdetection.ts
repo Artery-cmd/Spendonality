@@ -25,7 +25,7 @@ export default function DetectBank(rows: string[]): BankConfig | undefined{
     const highestScore = Math.max(...scores.values());
 
     const bestBank = [...scores.entries()]
-        .find(([bank, score]) => score === highestScore && score >= minimumScore)?.[0];
+        .find(([_, score]) => score === highestScore && score >= minimumScore)?.[0];
 
     return bestBank;
 }

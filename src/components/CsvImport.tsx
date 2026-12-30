@@ -1,6 +1,5 @@
 import './CsvImport.css';
 
-import { useState } from "react";
 import Papa from "papaparse";
 
 import type { CsvImportProps, Row, Transaction } from "../types";
